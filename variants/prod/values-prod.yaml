@@ -8,7 +8,13 @@ clusterGroup:
     vault:
     zero-trust-maas:
     openshift-nfd:
+      operatorGroup: true
+      targetNamespaces:
+        - openshift-nfd
     nvidia-gpu-operator:
+      operatorGroup: true
+      targetNamespaces:
+        - nvidia-gpu-operator
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
