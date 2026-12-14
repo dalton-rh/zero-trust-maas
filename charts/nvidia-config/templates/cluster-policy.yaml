@@ -1,5 +1,7 @@
 # Based on the operator's default example (alm-examples, gpu-operator-certified.v26.7.3).
-# Only change from default: driver.kernelModuleType "auto" -> "open" (Blackwell/GB300 requires open kernel modules).
+# Changes from default:
+#  - driver.kernelModuleType "auto" -> "open" (Blackwell/GB300 requires open kernel modules)
+#  - VM/sandbox/confidential-computing components disabled (container inference only)
 apiVersion: nvidia.com/v1
 kind: ClusterPolicy
 metadata:
@@ -82,15 +84,15 @@ spec:
   vgpuManager:
     enabled: false
   vgpuDeviceManager:
-    enabled: true
+    enabled: false
   sandboxDevicePlugin:
-    enabled: true
+    enabled: false
   kataSandboxDevicePlugin:
-    enabled: true
+    enabled: false
   vfioManager:
-    enabled: true
+    enabled: false
   ccManager:
-    enabled: true
+    enabled: false
   gds:
     enabled: false
   gdrcopy:
